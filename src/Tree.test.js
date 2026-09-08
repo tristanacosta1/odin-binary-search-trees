@@ -69,17 +69,17 @@ describe("Tree Class", () => {
         });
         test("removes nodes with no children", () => {
             const tree = new Tree([1, 2, 3]);
-            tree.deleteItem(3);
+            tree.deleteItem(tree.root, 3);
             expect(tree.root.right).toBeNull();
         });
         test("removes nodes with one child", () => {
             const tree = new Tree([1, 2, 3, 4]);
-            tree.deleteItem(3);
+            tree.deleteItem(tree.root, 3);
             expect(tree.root.right.data).toBe(4);
         });
         test("removes nodes with two children", () => {
             const tree = new Tree([1, 2, 3]);
-            tree.deleteItem(2);
+            tree.deleteItem(tree.root, 2);
             expect(tree.root.data).toBe(1);
             expect(tree.root.left).toBeNull();
             expect(tree.root.right.data).toBe(3);

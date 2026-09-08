@@ -39,56 +39,19 @@ export default class Tree {
         const node = new Node(value);
         value < prev.data ? (prev.left = node) : (prev.right = node);
     }
-    deleteItem(value) {
-        let root = this.root;
-        let prev = null;
-        while (root) {
-            if (value === root.data) {
-                let parent = prev;
-                let match = root;
+    deleteItem(root, value) {
+        if (!root) return root;
+        if (root.data > value) root.left = this.deleteItem(root.left, value);
+        else if (root.data < value) root.right = this.deleteItem(root.right, value);
+        else {
+            if (!root.left) return root.right;
+            if (!root.right) return root.left;
 
-                if (root.left === null && root.right === null) {
-                    root.data < prev.data ? (prev.left = null) : (prev.right = null);
-                } else if (root.left === null || root.right === null) {
-                    root.left === null ? (root = root.right) : (root = root.left);
-                    while (root.right) {
-                        prev = root;
-                        root = root.right;
-                    }
-                    prev.right = null;
-                    parent.data < root.data ? (parent.right = root) : (parent.left = root);
-                } else {
-                    prev = root;
-                    root = root.left;
-                    while (root) {
-                        if (!root.right) {
-                            prev.data > root.data ? (prev.left = null) : (prev.right = null);
-                            root.left = match.left;
-                            root.right = match.right;
-                            if (parent) {
-                                root.data < parent.data
-                                    ? (parent.left = root)
-                                    : (parent.right = root);
-                                return;
-                            } else {
-                                this.root = root;
-                                return;
-                            }
-                        }
-                        prev = root;
-                        root = root.right;
-                    }
-                }
-            }
-            if (value < root.data) {
-                prev = root;
-                root = root.left;
-            } else {
-                prev = root;
-                root = root.right;
-            }
+            const pred = getPredecessor(root);
+            root.data = pred.data;
+            root.left = this.deleteItem(root.left, pred.data);
         }
-        return;
+        return root;
     }
     inOrderForEach(callback) {
         if (!callback || typeof callback !== "function")
@@ -102,4 +65,12 @@ const inOrderTrav = (node, callback) => {
     inOrderTrav(node.left, callback);
     callback(node.data);
     inOrderTrav(node.right, callback);
+};
+
+const getPredecessor = (curr) => {
+    curr = curr.left;
+    while (curr && curr.right) {
+        curr = curr.right;
+    }
+    return curr;
 };
