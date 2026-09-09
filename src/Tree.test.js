@@ -115,4 +115,12 @@ describe("Tree Class", () => {
             expect(visited).toEqual([1, 2, 3, 4, 5]);
         });
     });
+
+    describe("preOrderForEach()", () => {
+        test("throws when provided a non-function or nothing", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(() => tree.preOrderForEach()).toThrow("Callback function is required.");
+            expect(() => tree.preOrderForEach("foo")).toThrow("Callback function is required.");
+        });
+    });
 });
