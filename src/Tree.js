@@ -53,6 +53,10 @@ export default class Tree {
         }
         return root;
     }
+    levelOrderForEach(callback) {
+        if (!callback || typeof callback !== "function")
+            throw new Error("Callback function is required.");
+    }
     inOrderForEach(callback) {
         if (!callback || typeof callback !== "function")
             throw new Error("Callback function is required.");

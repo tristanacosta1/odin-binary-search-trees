@@ -86,6 +86,14 @@ describe("Tree Class", () => {
         });
     });
 
+    describe("leverOrderForEach()", () => {
+        test("throws when provided a non-function or nothing", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(() => tree.levelOrderForEach()).toThrow("Callback function is required.");
+            expect(() => tree.levelOrderForEach()).toThrow("Callback function is required.");
+        });
+    });
+
     describe("inOrderForEach()", () => {
         test("throws when provided a non-function or nothing", () => {
             const tree = new Tree([1, 2, 3]);
