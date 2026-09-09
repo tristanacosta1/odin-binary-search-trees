@@ -150,4 +150,11 @@ describe("Tree Class", () => {
             expect(tree.height(1)).toBe(0);
         });
     });
+
+    describe("depth()", () => {
+        test("returns undefined if the value does not exist", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(tree.depth(4)).toBeUndefined();
+        });
+    });
 });

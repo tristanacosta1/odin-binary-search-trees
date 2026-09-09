@@ -89,6 +89,16 @@ export default class Tree {
         }
         return;
     }
+    depth(value) {
+        let root = this.root;
+        let depthCounter = 0;
+        while (root !== null) {
+            if (root.data === value) return depthCounter;
+            value < root.data ? (root = root.left) : (root = root.right);
+            depthCounter++;
+        }
+        return;
+    }
 }
 
 const getPredecessor = (curr) => {
