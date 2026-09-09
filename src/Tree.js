@@ -83,11 +83,8 @@ export default class Tree {
     }
     height(value) {
         let root = this.root;
-        let match;
         while (root !== null) {
-            if (root.data === value) {
-                match = root;
-            }
+            if (root.data === value) return findLeaf(root);
             value < root.data ? (root = root.left) : (root = root.right);
         }
         return;
@@ -121,4 +118,17 @@ const postOrderTrav = (node, callback) => {
     postOrderTrav(node.left, callback);
     postOrderTrav(node.right, callback);
     callback(node.data);
+};
+
+const findLeaf = (node) => {
+    if (!node) return -1;
+
+    let leftCounter = 1;
+    let rightCounter = 1;
+
+    leftCounter += findLeaf(node.left);
+    rightCounter += findLeaf(node.right);
+
+    if (leftCounter > rightCounter) return leftCounter;
+    else return rightCounter;
 };

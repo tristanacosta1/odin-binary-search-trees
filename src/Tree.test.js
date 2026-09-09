@@ -144,5 +144,10 @@ describe("Tree Class", () => {
             const tree = new Tree([1, 2, 3]);
             expect(tree.height(4)).toBeUndefined();
         });
+        test("returns the height node if match found", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(tree.height(2)).toBe(1);
+            expect(tree.height(1)).toBe(0);
+        });
     });
 });
