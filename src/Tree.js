@@ -79,6 +79,7 @@ export default class Tree {
     postOrderForEach(callback) {
         if (!callback || typeof callback !== "function")
             throw new Error("Callback function is required.");
+        postOrderTrav(this.root, callback);
     }
 }
 
@@ -102,4 +103,11 @@ const preOrderTrav = (node, callback) => {
     callback(node.data);
     preOrderTrav(node.left, callback);
     preOrderTrav(node.right, callback);
+};
+
+const postOrderTrav = (node, callback) => {
+    if (!node) return;
+    postOrderTrav(node.left, callback);
+    postOrderTrav(node.right, callback);
+    callback(node.data);
 };
