@@ -122,5 +122,12 @@ describe("Tree Class", () => {
             expect(() => tree.preOrderForEach()).toThrow("Callback function is required.");
             expect(() => tree.preOrderForEach("foo")).toThrow("Callback function is required.");
         });
+        test("visits every node pre-order", () => {
+            const tree = new Tree([1, 2, 3, 4, 5]);
+            const callback = jest.fn();
+            tree.preOrderForEach(callback);
+            const visited = callback.mock.calls.map(([data]) => data);
+            expect(visited).toEqual([3, 1, 2, 4, 5]);
+        });
     });
 });
