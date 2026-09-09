@@ -156,5 +156,10 @@ describe("Tree Class", () => {
             const tree = new Tree([1, 2, 3]);
             expect(tree.depth(4)).toBeUndefined();
         });
+        test("returns the depth of node if match found", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(tree.depth(2)).toBe(0);
+            expect(tree.depth(1)).toBe(1);
+        });
     });
 });
