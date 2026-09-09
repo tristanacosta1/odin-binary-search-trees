@@ -56,6 +56,15 @@ export default class Tree {
     levelOrderForEach(callback) {
         if (!callback || typeof callback !== "function")
             throw new Error("Callback function is required.");
+        let curr = this.root;
+        let nodeQueue = [curr];
+        while (nodeQueue.length !== 0) {
+            callback(curr.data);
+            if (curr.left) nodeQueue.push(curr.left);
+            if (curr.right) nodeQueue.push(curr.right);
+            nodeQueue.shift();
+            curr = nodeQueue[0];
+        }
     }
     inOrderForEach(callback) {
         if (!callback || typeof callback !== "function")
