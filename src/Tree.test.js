@@ -90,7 +90,7 @@ describe("Tree Class", () => {
         test("throws when provided a non-function or nothing", () => {
             const tree = new Tree([1, 2, 3]);
             expect(() => tree.levelOrderForEach()).toThrow("Callback function is required.");
-            expect(() => tree.levelOrderForEach()).toThrow("Callback function is required.");
+            expect(() => tree.levelOrderForEach("foo")).toThrow("Callback function is required.");
         });
         test("visits every node in level order", () => {
             const tree = new Tree([1, 2, 3, 4, 5]);
@@ -136,6 +136,13 @@ describe("Tree Class", () => {
             const tree = new Tree([1, 2, 3]);
             expect(() => tree.postOrderForEach()).toThrow("Callback function is required.");
             expect(() => tree.postOrderForEach("foo")).toThrow("Callback function is required.");
+        });
+    });
+
+    describe("height()", () => {
+        test("returns undefined if the value does not exist", () => {
+            const tree = new Tree([1, 2, 3]);
+            expect(tree.height(4)).toBeUndefined();
         });
     });
 });
