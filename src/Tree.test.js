@@ -164,9 +164,14 @@ describe("Tree Class", () => {
     });
 
     describe("isBalanced()", () => {
-        test.only("returns true if tree is balanced", () => {
+        test("returns true if tree is balanced", () => {
             const tree = new Tree([1, 2, 3]);
             expect(tree.isBalanced()).toBe(true);
+        });
+        test("returns false if tree is unbalanced", () => {
+            const tree = new Tree([1, 2, 3, 4]);
+            tree.deleteItem(tree.root, 1);
+            expect(tree.isBalanced()).toBe(false);
         });
     });
 });
