@@ -99,6 +99,11 @@ export default class Tree {
         }
         return;
     }
+    isBalanced() {
+        let node = this.root;
+        if (checkBalance(node)) return true;
+        else return false;
+    }
 }
 
 const getPredecessor = (curr) => {
@@ -141,4 +146,16 @@ const findLeaf = (node) => {
 
     if (leftCounter > rightCounter) return leftCounter;
     else return rightCounter;
+};
+
+const checkBalance = (node) => {
+    if (!node) return;
+    checkBalance(node.left);
+    checkBalance(node.right);
+    let leftHeight = 1;
+    let rightHeight = 1;
+    leftHeight += findLeaf(node.left);
+    rightHeight += findLeaf(node.right);
+    if (Math.abs(leftHeight - rightHeight) > 1) return false;
+    else return true;
 };
