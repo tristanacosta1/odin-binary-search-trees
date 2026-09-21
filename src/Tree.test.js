@@ -174,4 +174,17 @@ describe("Tree Class", () => {
             expect(tree.isBalanced()).toBe(false);
         });
     });
+
+    describe("rebalance()", () => {
+        test.only("rebalances the tree by creating a new tree", () => {
+            const tree = new Tree([1, 2, 3, 4]);
+            tree.deleteItem(tree.root, 1);
+            expect(tree.isBalanced()).toBe(false);
+            tree.rebalance();
+            expect(tree.isBalanced()).toBe(true);
+            expect(tree.root.data).toBe(3);
+            expect(tree.root.left.data).toBe(2);
+            expect(tree.root.right.data).toBe(4);
+        });
+    });
 });

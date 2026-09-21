@@ -104,6 +104,13 @@ export default class Tree {
         if (checkBalance(node)) return true;
         else return false;
     }
+    rebalance() {
+        const newTreeData = [];
+        this.inOrderForEach((value) => {
+            newTreeData.push(value);
+        });
+        this.root = this.buildTree(newTreeData);
+    }
 }
 
 const getPredecessor = (curr) => {
